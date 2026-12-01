@@ -1,0 +1,14 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=0.45, ranksep=0.7];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,margin=0.13];
+edge [fontname="DejaVu Sans",fontsize=10];
+"Tree" [label="{Tree|- root: Node*\l|+ insert(value)\l+ search(value): bool\l+ isComplete(): bool\l- clear(node)\l+ values(): vector\<int\>\l+ save(path, binary)\l+ load(path, binary)\l+ swap(other)\l}"];
+"Node" [label="{Node|+ value: int\l+ left, right: Node*\l|}"];
+"ChainTable" [label="{ChainTable|- buckets: Entry**\l- capacity: int\l|+ add(key)\l+ has(key): bool\l+ remove(key): bool\l+ values(): vector\<int\>\l+ save(path, binary)\l+ load(path, binary)\l+ swap(other)\l}"];
+"Entry" [label="{Entry|+ key: int\l+ next: Entry*\l|}"];
+"Cuckoo" [label="{Cuckoo|- first, second: vector\<Cell\>\l- keys: vector\<int\>\l|+ add(key)\l+ has(key): bool\l+ remove(key): bool\l- hash1 / hash2(key)\l- place(key): bool\l- rebuild()\l+ values(): vector\<int\>\l+ save(path, binary)\l+ load(path, binary)\l+ swap(other)\l}"];
+"Cell" [label="{Cell|+ key: int\l+ used: bool\l|}"];
+"Tree" -> "Node" [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+"ChainTable" -> "Entry" [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+"Cuckoo" -> "Cell" [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+}

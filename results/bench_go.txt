@@ -1,0 +1,55 @@
+cd go && go test ./ds -run '^$' -bench . -benchtime=50ms -benchmem
+goos: linux
+goarch: amd64
+pkg: lr3/ds
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkStructures/Array/100-9 	   35546	      4286 ns/op	    4416 B/op	       6 allocs/op
+BenchmarkStructures/Singly/100-9         	    9930	      5782 ns/op	    2400 B/op	     100 allocs/op
+BenchmarkStructures/Doubly/100-9         	   19900	      2528 ns/op	    3200 B/op	     100 allocs/op
+BenchmarkStructures/Stack/100-9          	   25140	      2384 ns/op	    2400 B/op	     100 allocs/op
+BenchmarkStructures/Queue/100-9          	   24722	      2928 ns/op	    2400 B/op	     100 allocs/op
+BenchmarkStructures/Chain/100-9          	   20132	      2981 ns/op	    3392 B/op	     101 allocs/op
+BenchmarkStructures/Cuckoo/100-9         	     912	     55012 ns/op	  350207 B/op	     109 allocs/op
+BenchmarkStructures/Tree/100-9           	    1472	     36968 ns/op	  120673 B/op	     666 allocs/op
+BenchmarkStructures/Array/1000-9         	    7827	      8200 ns/op	   37184 B/op	       9 allocs/op
+BenchmarkStructures/Singly/1000-9        	      96	    604742 ns/op	   24000 B/op	    1000 allocs/op
+BenchmarkStructures/Doubly/1000-9        	    2070	     29174 ns/op	   32000 B/op	    1000 allocs/op
+BenchmarkStructures/Stack/1000-9         	    2000	     25097 ns/op	   24000 B/op	    1000 allocs/op
+BenchmarkStructures/Queue/1000-9         	    2114	     25142 ns/op	   24000 B/op	    1000 allocs/op
+BenchmarkStructures/Chain/1000-9         	    2187	     26936 ns/op	   32384 B/op	    1001 allocs/op
+BenchmarkStructures/Cuckoo/1000-9        	      14	   4668711 ns/op	32814254 B/op	    1034 allocs/op
+BenchmarkStructures/Tree/1000-9          	      26	   2738280 ns/op	10733099 B/op	    9832 allocs/op
+BenchmarkStructures/Array/10000-9        	     358	    181654 ns/op	  528715 B/op	      13 allocs/op
+BenchmarkStructures/Singly/10000-9       	       1	  61939230 ns/op	  240000 B/op	   10000 allocs/op
+BenchmarkStructures/Doubly/10000-9       	     210	    278084 ns/op	  320007 B/op	   10000 allocs/op
+BenchmarkStructures/Stack/10000-9        	     205	    260420 ns/op	  240004 B/op	   10000 allocs/op
+BenchmarkStructures/Queue/10000-9        	     224	    252238 ns/op	  240004 B/op	   10000 allocs/op
+BenchmarkStructures/Chain/10000-9        	     178	    307436 ns/op	  323845 B/op	   10001 allocs/op
+BenchmarkStructures/Cuckoo/10000-9       	       1	1907300962 ns/op	7213173856 B/op	   17652 allocs/op
+BenchmarkStructures/Tree/10000-9         	       1	 685249403 ns/op	1556789664 B/op	  153504 allocs/op
+BenchmarkSeparateOperations/SinglyPush/100-9         	   23198	      2613 ns/op	    2400 B/op	     100 allocs/op
+BenchmarkSeparateOperations/DoublyPush/100-9         	   23487	      2910 ns/op	    3200 B/op	     100 allocs/op
+BenchmarkSeparateOperations/SinglyPop/100-9          	   13687	      4119 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/DoublyPop/100-9          	  186612	       316.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/ArrayInsertFront/100-9   	   20823	      3120 ns/op	    4416 B/op	       6 allocs/op
+BenchmarkSeparateOperations/ChainSearch/100-9        	  110526	       538.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/CuckooSearch/100-9       	   70803	       858.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/TreeSearch/100-9         	   35636	      1997 ns/op	    4320 B/op	      14 allocs/op
+BenchmarkSeparateOperations/SinglyPush/1000-9        	    2322	     25938 ns/op	   24000 B/op	    1000 allocs/op
+BenchmarkSeparateOperations/DoublyPush/1000-9        	    2208	     25662 ns/op	   32000 B/op	    1000 allocs/op
+BenchmarkSeparateOperations/SinglyPop/1000-9         	     100	    595298 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/DoublyPop/1000-9         	   23911	      2409 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/ArrayInsertFront/1000-9  	     418	    155202 ns/op	   37184 B/op	       9 allocs/op
+BenchmarkSeparateOperations/ChainSearch/1000-9       	   10000	      5434 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/CuckooSearch/1000-9      	    7046	      8469 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/TreeSearch/1000-9        	    3991	     12776 ns/op	   35040 B/op	      20 allocs/op
+BenchmarkSeparateOperations/SinglyPush/10000-9       	     235	    356751 ns/op	  240003 B/op	   10000 allocs/op
+BenchmarkSeparateOperations/DoublyPush/10000-9       	     225	    333823 ns/op	  320004 B/op	   10000 allocs/op
+BenchmarkSeparateOperations/SinglyPop/10000-9        	       1	  58455791 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/DoublyPop/10000-9        	    1556	     40498 ns/op	       2 B/op	       0 allocs/op
+BenchmarkSeparateOperations/ArrayInsertFront/10000-9 	       7	  42565439 ns/op	  528710 B/op	      13 allocs/op
+BenchmarkSeparateOperations/ChainSearch/10000-9      	     367	    140283 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/CuckooSearch/10000-9     	     616	     98199 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSeparateOperations/TreeSearch/10000-9       	     228	    467065 ns/op	  620781 B/op	      34 allocs/op
+PASS
+ok  	lr3/ds	25.036s

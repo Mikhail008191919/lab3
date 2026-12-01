@@ -1,0 +1,18 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=0.45, ranksep=0.7];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,margin=0.13];
+edge [fontname="DejaVu Sans",fontsize=10];
+"StringArray" [label="{StringArray|- data: string*\l- size, capacity: int\l|+ pushBack(value)\l+ insert(index, value): bool\l+ get(index, value): bool\l+ set(index, value): bool\l+ remove(index): bool\l+ length(): int\l+ values(): vector\<string\>\l+ save(path, binary)\l+ load(path, binary)\l+ swap(other)\l}"];
+"SinglyList" [label="{SinglyList|- head, tail: SNode*\l- size: int\l|+ pushFront / pushBack(value)\l+ insertBefore / insertAfter(target, value)\l+ eraseBefore / eraseAfter(target)\l+ popFront / popBack(): bool\l+ removeValue(value): bool\l+ contains(value): bool\l+ values(): vector\<string\>\l+ save(path, binary)\l+ load(path, binary)\l+ swap(other)\l}"];
+"DoublyList" [label="{DoublyList|- head, tail: DNode*\l- size: int\l|+ pushFront / pushBack(value)\l+ insertBefore / insertAfter(target, value)\l+ eraseBefore / eraseAfter(target)\l+ popFront / popBack(): bool\l+ printReverse()\l+ values(): vector\<string\>\l+ save(path, binary)\l+ load(path, binary)\l+ swap(other)\l}"];
+"StackDS" [label="{StackDS|- top: StackNode*\l|+ push(value)\l+ pop(value): bool\l+ empty(): bool\l+ values(): vector\<string\>\l+ save(path, binary)\l+ load(path, binary)\l+ swap(other)\l}"];
+"QueueDS" [label="{QueueDS|- head, tail: QueueNode*\l|+ push(value)\l+ pop(value): bool\l+ empty(): bool\l+ values(): vector\<string\>\l+ save(path, binary)\l+ load(path, binary)\l+ swap(other)\l}"];
+"SNode" [label="{SNode|+ value: string\l+ next: SNode*\l|}"];
+"DNode" [label="{DNode|+ value: string\l+ prev, next: DNode*\l|}"];
+"StackNode" [label="{StackNode|+ value: string\l+ next: StackNode*\l|}"];
+"QueueNode" [label="{QueueNode|+ value: string\l+ next: QueueNode*\l|}"];
+"SinglyList" -> "SNode" [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+"DoublyList" -> "DNode" [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+"StackDS" -> "StackNode" [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+"QueueDS" -> "QueueNode" [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+}

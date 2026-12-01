@@ -1,0 +1,38 @@
+mkdir -p build/sanitize
+g++ -Icpp -I<путь к инструментам>/root/usr/include -std=c++17 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined cpp/array.cpp cpp/doubly_list.cpp cpp/hash.cpp cpp/queue.cpp cpp/serialize.cpp cpp/singly_list.cpp cpp/stack.cpp cpp/tree.cpp tests/smoke.cpp -o build/sanitize/tests
+cd build/sanitize && ./tests
+Array
+ArrayRandom
+Singly
+Doubly
+SinglyRandom
+DoublyRandom
+Stack
+Queue
+Tree
+Chains
+CuckooHash
+Folding
+InvalidFiles
+Reverse
+StringArrayFiles
+SinglyListFiles
+DoublyListFiles
+StackDSFiles
+QueueDSFiles
+TreeFiles
+ChainTableFiles
+CuckooFiles
+g++ -Icpp -I<путь к инструментам>/root/usr/include -std=c++17 -Wall -Wextra -Wpedantic -O2 main.cpp cpp/array.cpp cpp/doubly_list.cpp cpp/hash.cpp cpp/queue.cpp cpp/serialize.cpp cpp/singly_list.cpp cpp/stack.cpp cpp/tree.cpp -o main
+python3 tests/cli.py
+PASS: CLI strings, empty values, LIFO/FIFO, files, tree, collisions and input error
+mkdir -p build
+g++ -Icpp -I<путь к инструментам>/root/usr/include -std=c++17 -Wall -Wextra -Wpedantic -O2 tests/interop.cpp cpp/array.cpp cpp/doubly_list.cpp cpp/hash.cpp cpp/queue.cpp cpp/serialize.cpp cpp/singly_list.cpp cpp/stack.cpp cpp/tree.cpp -o build/interop_cpp
+cd go && <путь к инструментам>/root/usr/lib/go-1.24/bin/go build -buildvcs=false -o ../build/interop_go ./cmd/interop
+python3 tests/cross_language.py
+C++: 8 structures x 2 formats OK
+Go: 8 structures x 2 formats OK
+C++: 8 structures x 2 formats OK
+Go: 8 structures x 2 formats OK
+C++: 8 structures x 2 formats OK
+PASS: 16 files, both directions, byte-for-byte identical

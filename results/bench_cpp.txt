@@ -1,0 +1,59 @@
+mkdir -p build
+g++ -Icpp -I<путь к инструментам>/root/usr/include -std=c++17 -Wall -Wextra -Wpedantic -O2 benchmarks/bench.cpp cpp/array.cpp cpp/doubly_list.cpp cpp/hash.cpp cpp/queue.cpp cpp/serialize.cpp cpp/singly_list.cpp cpp/stack.cpp cpp/tree.cpp -L<путь к инструментам>/root/usr/lib -L<путь к инструментам>/root/usr/lib/x86_64-linux-gnu -lbenchmark -pthread -o build/bench
+./build/bench --benchmark_min_time=0.02s
+2026-12-01T19:09:27+07:00
+Running ./build/bench
+Run on (9 X 2596.13 MHz CPU s)
+Load Average: 1.46, 0.54, 0.19
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+------------------------------------------------------------------------
+Benchmark                              Time             CPU   Iterations
+------------------------------------------------------------------------
+arrayPush/100                       1621 ns         1620 ns        16165
+arrayPush/1000                     14200 ns        14197 ns         2068
+arrayPush/10000                   183560 ns       183574 ns          140
+listPushPop<SinglyList>/100         5170 ns         5171 ns         4933
+listPushPop<SinglyList>/1000     1040109 ns      1040197 ns           29
+listPushPop<SinglyList>/10000   58780667 ns     58701692 ns            1
+listPushPop<DoublyList>/100         1922 ns         1922 ns        14664
+listPushPop<DoublyList>/1000       19734 ns        19729 ns         1327
+listPushPop<DoublyList>/10000     210233 ns       210252 ns          133
+pushPop<StackDS>/100                2544 ns         2545 ns        11195
+pushPop<StackDS>/1000              24178 ns        24180 ns         1068
+pushPop<StackDS>/10000            245374 ns       245255 ns          111
+pushPop<QueueDS>/100                2439 ns         2439 ns        11047
+pushPop<QueueDS>/1000              25596 ns        25599 ns         1062
+pushPop<QueueDS>/10000            253121 ns       253145 ns          107
+hashInsert<ChainTable>/100          3280 ns         3280 ns         9397
+hashInsert<ChainTable>/1000        31281 ns        31285 ns          861
+hashInsert<ChainTable>/10000      372851 ns       372886 ns           74
+hashInsert<Cuckoo>/100              4010 ns         4010 ns         7172
+hashInsert<Cuckoo>/1000            39876 ns        39879 ns          684
+hashInsert<Cuckoo>/10000          901332 ns       901411 ns           30
+treeInsert/100                     12011 ns        12013 ns         2463
+treeInsert/1000                   872682 ns       872732 ns           32
+treeInsert/10000                92938912 ns     92933278 ns            1
+listPush<SinglyList>/100            2485 ns         2485 ns        15740
+listPush<SinglyList>/1000          32094 ns        28231 ns         1000
+listPush<SinglyList>/10000        391341 ns       368446 ns           81
+listPush<DoublyList>/100            1962 ns         1962 ns        11338
+listPush<DoublyList>/1000          22034 ns        22036 ns         1000
+listPush<DoublyList>/10000        195810 ns       195617 ns          138
+listPop<SinglyList>/100             4366 ns         4362 ns         6129
+listPop<SinglyList>/1000         1018268 ns      1018685 ns           28
+listPop<SinglyList>/10000       64106191 ns     64042162 ns            1
+listPop<DoublyList>/100             1098 ns         1101 ns        25646
+listPop<DoublyList>/1000            8886 ns         8876 ns         2956
+listPop<DoublyList>/10000          86447 ns        86250 ns          315
+arrayInsertFront/100               18135 ns        18137 ns         1653
+arrayInsertFront/1000            1675510 ns      1674226 ns           16
+arrayInsertFront/10000         162059398 ns    161936275 ns            1
+hashSearch<ChainTable>/100           564 ns          563 ns        54712
+hashSearch<ChainTable>/1000         5923 ns         5907 ns         5092
+hashSearch<ChainTable>/10000      137370 ns       137382 ns          190
+hashSearch<Cuckoo>/100               919 ns          907 ns        31562
+hashSearch<Cuckoo>/1000             8681 ns         8681 ns         3139
+hashSearch<Cuckoo>/10000           87492 ns        87388 ns          297
+treeSearch/100                       318 ns          318 ns        82644
+treeSearch/1000                     3128 ns         3128 ns         9316
+treeSearch/10000                   36183 ns        36182 ns          915

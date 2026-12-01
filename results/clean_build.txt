@@ -1,0 +1,5 @@
+make: Entering directory '/workspace/scratch/0b6125533bcd/release_strings/LR3'
+g++ -Icpp  -std=c++17 -Wall -Wextra -Wpedantic -O2 main.cpp cpp/array.cpp cpp/doubly_list.cpp cpp/hash.cpp cpp/queue.cpp cpp/serialize.cpp cpp/singly_list.cpp cpp/stack.cpp cpp/tree.cpp -o main
+python3 tests/cli.py
+PASS: CLI strings, empty values, LIFO/FIFO, files, tree, collisions and input error
+make: Leaving directory '/workspace/scratch/0b6125533bcd/release_strings/LR3'

@@ -1,0 +1,5 @@
+/build/
+/main
+*.tmp
+*.gcda
+*.gcno
