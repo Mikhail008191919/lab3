@@ -4,8 +4,27 @@ import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
+structures = (
+    'StringArray', 'SinglyList', 'DoublyList', 'StackDS', 'QueueDS',
+    'Tree', 'ChainTable', 'Cuckoo',
+)
+expected_files = {
+    name + extension for name in structures for extension in ('.txt', '.bin')
+}
+
+
 def run(*args):
     subprocess.run([str(x) for x in args], check=True)
+
+
+def read_output(folder):
+    files = {path.name for path in folder.iterdir() if path.is_file()}
+    if files != expected_files:
+        missing = sorted(expected_files - files)
+        extra = sorted(files - expected_files)
+        raise AssertionError(f'{folder.name}: missing {missing}, extra {extra}')
+    return {name: (folder / name).read_bytes() for name in sorted(files)}
+
 
 with tempfile.TemporaryDirectory() as folder:
     tmp = Path(folder)
@@ -16,7 +35,10 @@ with tempfile.TemporaryDirectory() as folder:
     run(cpp, 'read', tmp / 'go_read', tmp / 'cpp_read')
     run(go, 'write', '-', tmp / 'go')
     run(cpp, 'read', tmp / 'go', tmp / 'from_go')
-    for source in (tmp / 'cpp').iterdir():
-        for folder in ['go_read', 'cpp_read', 'go', 'from_go']:
-            assert source.read_bytes() == (tmp / folder / source.name).read_bytes(), source.name
-print('PASS: 16 files, both directions, byte-for-byte identical')
+    reference = read_output(tmp / 'cpp')
+    for folder in ('go_read', 'cpp_read', 'go', 'from_go'):
+        actual = read_output(tmp / folder)
+        for name, content in reference.items():
+            if actual[name] != content:
+                raise AssertionError(f'{folder}/{name}: file content differs')
+print(f'PASS: {len(expected_files)} files, both directions, byte-for-byte identical')
